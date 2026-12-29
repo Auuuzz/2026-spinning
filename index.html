@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 歲末收束扭蛋機</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-ornaments" aria-hidden="true">
+    <div class="lantern left">福</div>
+    <div class="lantern right">春</div>
+  </div>
+
+  <!-- 頂部固定列 -->
+  <header class="top-bar">
+    <div class="countdown-box">
+      <span class="label">距離 2027 還有</span>
+      <span id="ny-countdown" class="time">--天 --:--:--</span>
+    </div>
+    <div class="header-right">
+      <div id="user-greeting" class="user-tag hidden"></div>
+      <div id="points-display" class="points-badge hidden">
+        集點：<span id="points-count">0</span> / 6
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- 階段 1：輸入匿名 -->
+    <section id="view-name" class="view active">
+      <div class="paper-card center-card">
+        <div class="stamp">2026 歲末封存</div>
+        <h1 class="main-title">告別 2026 小儀式</h1>
+        <p class="subtitle">在跨向 2027 之前，給自己兩天的時間，好好收束這一年吧。</p>
+        <div class="input-group">
+          <label for="nickname-input">首先，今天想被怎麼稱呼呢？</label>
+          <input type="text" id="nickname-input" placeholder="輸入你的匿名或小名..." maxlength="12" />
+        </div>
+        <button id="btn-start-name" class="btn-primary">開啟信件</button>
+      </div>
+    </section>
+
+    <!-- 階段 2：三頁前情提要 -->
+    <section id="view-intro" class="view">
+      <div class="paper-card letter-card">
+        <div class="letter-tape"></div>
+        <div class="page-indicator">信件 <span id="intro-step">1</span> / 3</div>
+        <div id="intro-content" class="letter-body"></div>
+        <div class="letter-actions">
+          <button id="btn-intro-prev" class="btn-secondary hidden">上一頁</button>
+          <button id="btn-intro-next" class="btn-primary">下一頁</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 階段 3：扭蛋機頁面 -->
+    <section id="view-gacha" class="view">
+      <div class="gacha-header">
+        <h2>歲末小任務扭蛋機</h2>
+        <p class="rule-hint">一天抽 3 顆｜每 4 小時可轉一次｜需先完成目前任務</p>
+        <div class="stamps-row" id="stamps-row"></div>
+      </div>
+
+      <div class="gacha-machine-wrapper">
+        <div class="gacha-machine" id="gacha-machine">
+          <div class="gacha-dome">
+            <div class="capsule c1"></div>
+            <div class="capsule c2"></div>
+            <div class="capsule c3"></div>
+            <div class="capsule c4"></div>
+            <div class="capsule c5"></div>
+            <div class="capsule c6"></div>
+          </div>
+          <div class="gacha-body">
+            <div class="gacha-knob" id="gacha-knob">
+              <div class="knob-bar"></div>
+            </div>
+            <div class="gacha-exit">
+              <div class="dropped-capsule hidden" id="dropped-capsule"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gacha-controls">
+        <p id="gacha-status-text" class="status-text">準備好迎接下一個小任務了嗎？</p>
+        <p id="cooldown-timer" class="cooldown-text hidden"></p>
+        <button id="btn-spin" class="btn-primary btn-large">轉動扭蛋機</button>
+        <button id="btn-goto-task" class="btn-secondary hidden">前往進行中任務</button>
+        <button id="btn-goto-wish" class="btn-gold hidden">集滿 6 點！去許願禮物</button>
+      </div>
+    </section>
+
+    <!-- 階段 4：任務進行中頁面 -->
+    <section id="view-task" class="view">
+      <div class="paper-card task-card">
+        <div class="stamp" id="task-badge">任務進行中</div>
+        <div class="task-icon" id="task-icon">🧧</div>
+        <h2 id="task-title">任務標題</h2>
+        <p id="task-desc" class="task-desc">任務詳細說明</p>
+        <div class="divider"></div>
+        <div class="reflection-area">
+          <label for="reflection-input">
+            完成任務後，寫下約 20 字的心得吧（<span id="char-count">0</span> / 20 字以上）：
+          </label>
+          <textarea id="reflection-input" rows="4" placeholder="此刻的心情、發生的小趣事、或想說的話..."></textarea>
+        </div>
+        <div class="task-actions">
+          <button id="btn-back-gacha" class="btn-secondary">先回扭蛋機</button>
+          <button id="btn-submit-task" class="btn-primary">繳交心得，完成任務</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 階段 5：集滿 6 點許願頁面 -->
+    <section id="view-wish" class="view">
+      <div class="paper-card wish-card">
+        <div class="stamp">🎉 恭喜集滿 6 點</div>
+        <h2>許下你的 2027 願望禮物</h2>
+        <p class="subtitle">你已經完成所有 2026 歲末小任務了！寫下最想要的禮物，我會直接收到喔：</p>
+        <textarea id="wish-input" rows="3" placeholder="例如：某樣想買很久的小東西、一頓大餐、或一個特別的約會..."></textarea>
+        <button id="btn-submit-wish" class="btn-gold" style="margin-top: 14px;">封存並送出願望</button>
+        <p id="wish-sending-hint" class="subtitle hidden" style="margin-top: 10px; font-size: 0.85rem;">正在將你的願望封入信封並寄出...</p>
+      </div>
+    </section>
+
+    <!-- 階段 5.5：送出願望後的信封封起來畫面 -->
+    <section id="view-envelope" class="view">
+      <div class="envelope-stage">
+        <div class="envelope-wrapper">
+          <div class="envelope-body">
+            <div class="envelope-letter-peek">2026 願望已封存</div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-front"></div>
+            <div class="wax-seal">福</div>
+          </div>
+        </div>
+        <div class="envelope-caption">
+          <h2>信件已妥善封存 💌</h2>
+          <p>你的願望已經收到囉！靜靜等待 2026/12/31 23:50，信封將會再次為你打開，一起回顧這兩天的美好紀錄。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 階段 6：回顧長廊（一條線上夾著六張紙） -->
+    <section id="view-recap" class="view">
+      <div class="recap-header">
+        <div class="stamp light-stamp">2026.12.31 23:50 回顧長廊</div>
+        <h2>掛起這兩天的 6 段溫柔記憶</h2>
+        <p class="subtitle-light">點選麻繩上的每一張小紙片，看看給你的回饋與歲末佳句 ✨</p>
+      </div>
+
+      <div class="clothesline-container">
+        <div class="clothesline-rope"></div>
+        <div id="clothesline-papers" class="clothesline-papers">
+          <!-- JS 動態產生 6 張夾在線上的紙 -->
+        </div>
+      </div>
+
+<!-- 下方的 2027 新年祝福卡片（需全部看完才解鎖，先模糊、點擊放大） -->
+      <div id="blessing-card" class="paper-card blessing-card locked">
+        <h3>🎆 2027 新年祝福</h3>
+        <p id="blessing-preview-text" class="blessing-preview"></p>
+        <div id="blessing-status-hint" class="blessing-hint">🔒 請先點開上方全部 6 張紙片後解鎖</div>
+        <div class="recap-controls">
+          <button id="btn-recap-to-envelope" class="btn-secondary btn-small">回到封存信封</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+
+  <!-- 扭蛋結果彈窗 -->
+  <div id="capsule-modal" class="modal hidden">
+    <div class="paper-card modal-card">
+      <div class="modal-capsule" id="modal-capsule-icon">🎁</div>
+      <h3 id="modal-title">抽到新任務囉！</h3>
+      <p id="modal-desc"></p>
+      <button id="btn-accept-task" class="btn-primary">前往任務頁面</button>
+    </div>
+  </div>
+
+  <!-- 點開線上紙片後的詳情燈箱（含回饋與名言佳句） -->
+  <div id="memory-modal" class="modal hidden">
+    <div class="paper-card modal-card memory-modal-card">
+      <div class="stamp" id="mem-badge">回憶 1</div>
+      <div id="mem-icon" style="font-size: 2.6rem; margin-bottom: 6px;"></div>
+      <h3 id="mem-title" style="color: var(--morandi-red-dark); margin-bottom: 12px;"></h3>
+      <div class="mem-section">
+        <span class="mem-label">你留下的心得：</span>
+        <p id="mem-reflection" class="mem-text"></p>
+      </div>
+      <div class="mem-section mem-feedback-box">
+        <span class="mem-label">給你的溫柔回饋：</span>
+        <p id="mem-feedback" class="mem-text"></p>
+      </div>
+      <blockquote id="mem-quote" class="mem-quote"></blockquote>
+      <button id="btn-close-memory" class="btn-primary btn-small" style="margin-top: 14px;">夾回線上</button>
+    </div>
+  </div>
+
+</div> <!-- 這是你原本第 214 行的 </div> -->
+
+  <!-- 2027 新年祝福信件放大彈窗（貼在這裡） -->
+  <div id="blessing-modal" class="modal hidden">
+    <div class="paper-card modal-card blessing-modal-card">
+      <div class="stamp">2027 歲末祝福信</div>
+      <h3 style="color: var(--morandi-red-dark); margin-bottom: 14px;">🎆 新年快樂！</h3>
+      <p id="blessing-modal-text" class="blessing-full-text"></p>
+      <button id="btn-close-blessing" class="btn-primary btn-small" style="margin-top: 18px;">收好這封信</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

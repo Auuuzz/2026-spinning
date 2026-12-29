@@ -1,0 +1,991 @@
+:root {
+  /* 莫蘭迪黃、莫蘭迪紅、復古信紙色系 */
+  --morandi-red: #9E4747;
+  --morandi-red-dark: #7D3434;
+  --morandi-red-light: #C67C7C;
+  --morandi-yellow: #D9B86C;
+  --morandi-yellow-light: #F2E3B6;
+  --morandi-yellow-dark: #B59244;
+  --paper-bg: #F5EEDB;
+  --paper-edge: #E5D7B7;
+  --ink: #4A3832;
+  --ink-light: #786259;
+  --bg-main: #2F1D1B;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif;
+  background: radial-gradient(circle at top, #5B2B29 0%, #361B1A 60%, #241211 100%);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 過年燈籠裝飾 */
+.bg-ornaments .lantern {
+  position: fixed;
+  top: 56px;
+  width: 52px;
+  height: 68px;
+  background: linear-gradient(135deg, var(--morandi-red-light), var(--morandi-red));
+  border: 2px solid var(--morandi-yellow);
+  border-radius: 26px;
+  color: var(--morandi-yellow-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: bold;
+  box-shadow: 0 8px 24px rgba(217, 184, 108, 0.25);
+  z-index: 1;
+  animation: sway 3.6s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.lantern.left { left: 16px; }
+.lantern.right { right: 16px; animation-delay: 1s; }
+
+@keyframes sway {
+  from { transform: rotate(-5deg); }
+  to { transform: rotate(5deg); }
+}
+
+/* 頂部倒數列 */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(54, 27, 26, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(217, 184, 108, 0.4);
+  padding: 10px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--morandi-yellow-light);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.countdown-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.countdown-box .time {
+  color: var(--morandi-yellow);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+}
+
+.user-tag, .points-badge {
+  background: rgba(217, 184, 108, 0.16);
+  border: 1px solid rgba(217, 184, 108, 0.5);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+/* 主容器 */
+.app-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 16px 64px;
+  position: relative;
+  z-index: 5;
+}
+
+.view {
+  display: none;
+  width: 100%;
+  max-width: 560px;
+  animation: fadeIn 0.5s ease;
+}
+
+.view.active {
+  display: block;
+}
+
+#view-recap {
+  max-width: 820px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 黃黃舊舊的復古信紙卡片 */
+.paper-card {
+  background:
+    linear-gradient(180deg, rgba(255,250,235,0.6), rgba(229,215,183,0.45)),
+    repeating-linear-gradient(
+      to bottom,
+      transparent,
+      transparent 31px,
+      rgba(158, 71, 71, 0.08) 32px
+    ),
+    var(--paper-bg);
+  border: 2px solid var(--paper-edge);
+  border-radius: 10px;
+  padding: 36px 28px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.35),
+    inset 0 0 38px rgba(181, 146, 68, 0.22);
+  position: relative;
+}
+
+.center-card {
+  text-align: center;
+}
+
+.stamp {
+  display: inline-block;
+  border: 2px solid var(--morandi-red);
+  color: var(--morandi-red);
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  transform: rotate(-3deg);
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+
+.letter-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 110px;
+  height: 26px;
+  background: rgba(217, 184, 108, 0.65);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+
+.main-title {
+  color: var(--morandi-red-dark);
+  font-size: 1.9rem;
+  margin-bottom: 10px;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: var(--ink-light);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-size: 0.96rem;
+}
+
+.page-indicator {
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--ink-light);
+  margin-bottom: 14px;
+}
+
+.letter-body {
+  min-height: 200px;
+  line-height: 2;
+  font-size: 1.03rem;
+  white-space: pre-line;
+  margin-bottom: 26px;
+}
+
+.letter-actions, .task-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 表單與按鈕 */
+.input-group {
+  text-align: left;
+  margin-bottom: 22px;
+}
+
+.input-group label, .reflection-area label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: var(--morandi-red-dark);
+  font-weight: bold;
+}
+
+input[type="text"], textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #CBB992;
+  border-radius: 6px;
+  background: rgba(255, 252, 244, 0.88);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus, textarea:focus {
+  border-color: var(--morandi-red);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 0.96rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: transform 0.15s, opacity 0.2s, background 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--morandi-red);
+  color: #FFF8E7;
+  box-shadow: 0 4px 12px rgba(158, 71, 71, 0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--morandi-red-dark);
+}
+
+.btn-secondary {
+  background: #E2D3B3;
+  color: var(--ink);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--morandi-yellow), var(--morandi-yellow-dark));
+  color: #361B1A;
+  box-shadow: 0 4px 14px rgba(217, 184, 108, 0.4);
+}
+
+.btn-large {
+  padding: 14px 34px;
+  font-size: 1.08rem;
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 扭蛋機頁面 */
+.gacha-header {
+  text-align: center;
+  color: var(--morandi-yellow-light);
+  margin-bottom: 18px;
+}
+
+.gacha-header h2 {
+  font-size: 1.65rem;
+  color: var(--morandi-yellow);
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.rule-hint {
+  font-size: 0.86rem;
+  opacity: 0.88;
+}
+
+.stamps-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.stamp-dot {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px dashed rgba(217, 184, 108, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: rgba(242, 227, 182, 0.6);
+  transition: all 0.3s;
+}
+
+.stamp-dot.filled {
+  background: var(--morandi-yellow);
+  border-style: solid;
+  border-color: var(--morandi-yellow-light);
+  color: var(--morandi-red-dark);
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(217, 184, 108, 0.5);
+}
+
+/* 扭蛋機本體與動畫 */
+.gacha-machine-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0 22px;
+}
+
+.gacha-machine {
+  width: 240px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.gacha-dome {
+  width: 210px;
+  height: 190px;
+  border-radius: 50% 50% 42% 42%;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.45), rgba(245,238,219,0.2));
+  border: 6px solid var(--morandi-yellow);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+}
+
+.capsule {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.6);
+  box-shadow: inset -4px -6px 10px rgba(0,0,0,0.18);
+}
+
+.c1 { background: linear-gradient(var(--morandi-red) 50%, #F2E3B6 50%); bottom: 10px; left: 20px; }
+.c2 { background: linear-gradient(var(--morandi-yellow) 50%, #FFF8E7 50%); bottom: 12px; left: 72px; }
+.c3 { background: linear-gradient(var(--morandi-red-light) 50%, #F5EEDB 50%); bottom: 8px; right: 24px; }
+.c4 { background: linear-gradient(#D9A077 50%, #FFF8E7 50%); bottom: 52px; left: 40px; }
+.c5 { background: linear-gradient(var(--morandi-yellow-dark) 50%, #F2E3B6 50%); bottom: 48px; right: 42px; }
+.c6 { background: linear-gradient(var(--morandi-red-dark) 50%, var(--morandi-yellow-light) 50%); bottom: 82px; left: 76px; }
+
+.gacha-dome.shaking .capsule {
+  animation: capsuleBounce 0.35s infinite alternate ease-in-out;
+}
+.gacha-dome.shaking .c2 { animation-delay: 0.08s; }
+.gacha-dome.shaking .c3 { animation-delay: 0.16s; }
+.gacha-dome.shaking .c4 { animation-delay: 0.05s; }
+.gacha-dome.shaking .c5 { animation-delay: 0.12s; }
+.gacha-dome.shaking .c6 { animation-delay: 0.2s; }
+
+@keyframes capsuleBounce {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(8px, -22px) rotate(40deg); }
+  100% { transform: translate(-8px, -10px) rotate(-35deg); }
+}
+
+.gacha-body {
+  width: 224px;
+  height: 150px;
+  background: linear-gradient(180deg, var(--morandi-red), var(--morandi-red-dark));
+  border: 5px solid var(--morandi-yellow);
+  border-radius: 16px 16px 22px 22px;
+  margin-top: -12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px;
+  box-shadow: 0 14px 28px rgba(0,0,0,0.45);
+}
+
+.gacha-knob {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--morandi-yellow-light);
+  border: 4px solid var(--morandi-yellow-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.6s ease;
+}
+
+.knob-bar {
+  width: 38px;
+  height: 10px;
+  background: var(--morandi-yellow-dark);
+  border-radius: 5px;
+}
+
+.gacha-knob.turning {
+  transform: rotate(360deg);
+}
+
+.gacha-exit {
+  width: 82px;
+  height: 44px;
+  background: #2C1514;
+  border-radius: 10px;
+  border: 2px solid var(--morandi-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dropped-capsule {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(var(--morandi-yellow) 50%, var(--morandi-red-light) 50%);
+  border: 2px solid #FFF8E7;
+  animation: dropOut 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes dropOut {
+  0% { transform: translateY(-30px) scale(0.4); opacity: 0; }
+70% { transform: translateY(4px) scale(1.1); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.gacha-controls {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--morandi-yellow-light);
+}
+
+.cooldown-text {
+  color: var(--morandi-yellow);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+/* 任務卡片 */
+.task-card {
+  text-align: center;
+}
+
+.task-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.task-card h2 {
+  color: var(--morandi-red-dark);
+  margin-bottom: 12px;
+}
+
+.task-desc {
+  line-height: 1.8;
+  font-size: 1.02rem;
+  margin-bottom: 20px;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(158, 71, 71, 0.25);
+  margin: 18px 0;
+}
+
+.reflection-area {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+/* 彈窗 */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 10, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+}
+
+.modal-capsule {
+  font-size: 3.4rem;
+  margin-bottom: 10px;
+}
+
+/* 測試工具 */
+.dev-tools {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 90;
+}
+
+#dev-toggle {
+  padding: 6px 10px;
+  border-radius: 50%;
+  background: rgba(217, 184, 108, 0.25);
+  color: var(--morandi-yellow-light);
+  font-size: 0.9rem;
+}
+
+.dev-panel {
+  position: absolute;
+  bottom: 42px;
+  left: 0;
+  background: #361B1A;
+  border: 1px solid var(--morandi-yellow);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 160px;
+  color: var(--morandi-yellow-light);
+  font-size: 0.8rem;
+}
+
+.dev-panel button {
+  padding: 6px 10px;
+  font-size: 0.78rem;
+  background: var(--morandi-red);
+  color: #FFF8E7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ====== 信封封起來的畫面 ====== */
+.envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+  padding: 20px 0;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 280px;
+  height: 185px;
+  animation: floatEnvelope 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes floatEnvelope {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #E8D9B8;
+  border-radius: 8px;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  border: 2px solid #D1BE94;
+}
+
+.envelope-letter-peek {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  padding: 12px;
+  background: var(--paper-bg);
+  color: var(--ink-light);
+  font-size: 0.88rem;
+  border-radius: 4px;
+  border: 1px dashed #CBB992;
+  z-index: 1;
+}
+
+/* 信封上蓋（封起來動畫） */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 138px solid transparent;
+  border-right: 138px solid transparent;
+  border-top: 102px solid #DECAA2;
+  transform-origin: top center;
+  z-index: 4;
+  animation: closeFlap 1s ease forwards;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+}
+
+@keyframes closeFlap {
+  from { transform: rotateX(160deg); }
+  to { transform: rotateX(0deg); }
+}
+
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 138px solid #EFE3C8;
+  border-right: 138px solid #E5D4B0;
+  border-bottom: 98px solid #F5EEDB;
+  border-top: 86px solid transparent;
+  z-index: 3;
+}
+
+/* 莫蘭迪紅蠟封 */
+.wax-seal {
+  position: absolute;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--morandi-red-light), var(--morandi-red-dark));
+  border: 2px solid var(--morandi-yellow);
+  color: var(--morandi-yellow-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1.1rem;
+  z-index: 5;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  animation: sealStamp 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
+}
+
+@keyframes sealStamp {
+  from { transform: translateX(-50%) scale(1.8); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 1; }
+}
+
+.envelope-caption {
+  color: var(--morandi-yellow-light);
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+.envelope-caption h2 {
+  color: var(--morandi-yellow);
+  margin-bottom: 8px;
+}
+
+.envelope-actions {
+  margin-top: 16px;
+}
+
+/* ====== 回顧長廊（一條線上夾著六張紙） ====== */
+.recap-header {
+  text-align: center;
+  color: var(--morandi-yellow-light);
+  margin-bottom: 24px;
+}
+
+.recap-header h2 {
+  color: var(--morandi-yellow);
+  font-size: 1.65rem;
+  margin-bottom: 6px;
+}
+
+.light-stamp {
+  border-color: var(--morandi-yellow);
+  color: var(--morandi-yellow);
+}
+
+.subtitle-light {
+  font-size: 0.92rem;
+  opacity: 0.9;
+}
+
+.clothesline-container {
+  position: relative;
+  padding: 26px 10px 36px;
+  margin-bottom: 24px;
+}
+
+/* 麻繩 */
+.clothesline-rope {
+  position: absolute;
+  top: 28px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #B89B6A,
+    #B89B6A 6px,
+    #8C7046 6px,
+    #8C7046 12px
+  );
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+
+.clothesline-papers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 18px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 640px) {
+  .clothesline-papers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ====== 紙片一張一張掛上去的動畫 + 初始模糊盲抽 ====== */
+.hanging-paper {
+  position: relative;
+  background: var(--paper-bg);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 6px;
+  padding: 22px 12px 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.32);
+  transform-origin: top center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  color: var(--ink);
+
+  /* 進場動畫初始狀態 */
+  opacity: 0;
+  animation: hangDrop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 奇數/偶數微傾斜角度（搭配動畫結尾） */
+.hanging-paper:nth-child(odd) {
+  --tilt: -2.5deg;
+}
+.hanging-paper:nth-child(even) {
+  --tilt: 2deg;
+}
+
+@keyframes hangDrop {
+  0% {
+    opacity: 0;
+    transform: translateY(-42px) rotate(12deg) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(4px) rotate(calc(var(--tilt) * -1.4)) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--tilt)) scale(1);
+  }
+}
+
+/* 模糊未揭曉狀態 */
+.hanging-paper.mystery .hp-icon,
+.hanging-paper.mystery .hp-title {
+  filter: blur(6px);
+  opacity: 0.45;
+  user-select: none;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+/* 揭曉後的清晰狀態 */
+.hanging-paper.revealed .hp-icon,
+.hanging-paper.revealed .hp-title {
+  filter: blur(0);
+  opacity: 1;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+/* 滑鼠移上去提示可以點開 */
+.hanging-paper.mystery:hover .hp-hint {
+  color: var(--morandi-red);
+  font-weight: bold;
+}
+
+/* 已看過的紙片：灰灰的淺底區隔 */
+.hanging-paper.revealed {
+  background: #EBE8E1;
+  border-color: #D2CEC4;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+}
+
+.hanging-paper.revealed .hp-hint {
+  color: #8A8478;
+}
+
+/* ====== 下方 2027 新年祝福卡片 ====== */
+.blessing-card {
+  text-align: center;
+  padding: 26px 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.3s ease;
+}
+
+/* 尚未全部看完：鎖定狀態 */
+.blessing-card.locked {
+  background: #ECE7DC;
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+/* 全部看完但還沒點開：模糊待揭曉 */
+.blessing-card.mystery {
+  cursor: pointer;
+}
+
+.blessing-card.mystery:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(217, 184, 108, 0.35);
+}
+
+.blessing-card.locked .blessing-preview,
+.blessing-card.mystery .blessing-preview {
+  filter: blur(6px);
+  opacity: 0.45;
+  user-select: none;
+  pointer-events: none;
+  transition: filter 0.45s ease, opacity 0.45s ease;
+}
+
+/* 點開看過後：清晰狀態 */
+.blessing-card.revealed {
+  cursor: pointer;
+  background: #EBE8E1;
+}
+
+.blessing-card.revealed .blessing-preview {
+  filter: blur(0);
+  opacity: 1;
+}
+
+.blessing-preview {
+  line-height: 1.9;
+  white-space: pre-line;
+  margin-bottom: 10px;
+}
+
+.blessing-hint {
+  font-size: 0.85rem;
+  color: var(--morandi-red);
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.blessing-card.locked .blessing-hint {
+  color: var(--ink-light);
+}
+
+/* 祝福信件放大彈窗 */
+.blessing-modal-card {
+  max-width: 460px;
+  text-align: center;
+  padding: 32px 28px;
+}
+
+.blessing-full-text {
+  line-height: 2;
+  font-size: 1.02rem;
+  white-space: pre-line;
+  color: var(--ink);
+  text-align: left;
+}
+
+/* ====== 手機版 UI/UX 優化 ====== */
+@media (max-width: 600px) {
+  /* 1. 縮小燈籠並往角落退，避免擋到信紙文字 */
+  .bg-ornaments .lantern {
+    width: 34px;
+    height: 46px;
+    font-size: 0.95rem;
+    top: 74px;
+    opacity: 0.72;
+  }
+  .lantern.left { left: 6px; }
+  .lantern.right { right: 6px; }
+
+  /* 2. 頂部倒數列改為緊湊置中 */
+  .top-bar {
+    padding: 8px 12px;
+    justify-content: center;
+    text-align: center;
+  }
+  .countdown-box {
+    font-size: 0.82rem;
+    width: 100%;
+    justify-content: center;
+  }
+  .header-right {
+    font-size: 0.78rem;
+  }
+
+  /* 3. 信紙內距與字體微調，避免太擠 */
+  .app-container {
+    padding: 20px 12px 48px;
+  }
+  .paper-card {
+    padding: 28px 18px;
+  }
+  .main-title {
+    font-size: 1.55rem;
+  }
+
+  /* 4. 按鈕改為上下堆疊，手機單手更好按 */
+  .letter-actions,
+  .task-actions {
+    flex-direction: column-reverse;
+  }
+  .letter-actions button,
+  .task-actions button {
+    width: 100%;
+  }
+
+  /* 5. 回顧長廊在手機上保留紙片微傾斜、隱藏單條上方麻繩改用乾淨卡片排法 */
+  .clothesline-rope {
+    display: none;
+  }
+  .clothesline-papers {
+    gap: 24px 12px;
+  }
+  .hanging-paper {
+    padding: 20px 8px 14px;
+  }
+  .hp-title {
+    font-size: 0.84rem;
+  }
+
+  /* 6. 彈窗在手機上可滑動，避免內容太長被截斷 */
+  .modal-card {
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 26px 20px;
+  }
+}
